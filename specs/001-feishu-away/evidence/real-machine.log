@@ -1,0 +1,47 @@
+== 2026-12-12 14:50:09 本机 Windows 11，Claude Code 2.1.337 (Claude Code)，Git Bash：D:\Sofeware\Git\bin\bash.exe
+== 1. hooks.json 里 SessionStart 的原命令，经真实 Git Bash 跑（CLAUDE_PLUGIN_ROOT=F:/01_Project/Pr_AutoFeishu/plugins/feishu-away，PATH 照本机）
+{"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "feishu-away \u63d2\u4ef6\u521a\u88c5\u597d\u6216\u521a\u5347\u7ea7\uff0c\u8fd8\u6ca1\u81ea\u68c0\uff1a\u8bf7\u63d0\u9192\u7528\u6237\u5148\u8fd0\u884c /feishu-away:doctor\uff08\u4e00\u6b21\u5c31\u591f\uff09\u3002"}}
+退出码 0
+== interp.json（hook 实际用的解释器：本机 PATH 上 python3 是商店占位程序，应落到 python）
+{
+ "python": "C:\\Users\\voyag\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+ "version": "3.12.10",
+ "lark": true,
+ "at": 1797058209.8920655
+}
+== 2. 同一命令，插件目录不在（模拟升级后旧缓存被清）
+退出码 0
+== 3. doctor（没配置）
+✅ hook 用的解释器：C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe 3.12.10
+✅ Git Bash：D:\Sofeware\Git\bin\bash.exe
+✅ 飞书的包 lark-oapi：hook 的解释器有，飞书桥的解释器 C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe
+✅ Claude Code：2.1.337
+✅ 额度重置后自动接着做：开着
+❌ 配置：没有
+   修复：运行 /feishu-away:setup
+❌ 绑定的人：还没绑定
+   修复：在飞书上给这台电脑的机器人发一条消息
+❌ 飞书桥：没连上
+   修复：运行 python F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py start；还不行看 C:\Users\voyag\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\bridge.log（常见：Secret 填错、事件没改成长连接、应用没发版）
+⚠️ 表情回复：还没试过
+   修复：运行 test 发一张测试卡片试一次
+✅ 和 devflow 用的飞书应用：不冲突
+有没过的项，照上面的修复办法处理后再运行一次。
+退出码 1
+== 4. setup --print-command
+在你自己的终端（PowerShell 或 终端.app）里运行下面这一行，按提示填 App ID 和 App Secret（Secret 输入时不显示）：
+C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py setup
+== 5. 打印的那一行直接粘进 PowerShell（不加 &），喂假的 App ID 和 Secret
+在飞书开放平台建好企业自建应用后，在「凭证与基础信息」里能看到 App ID 和 App Secret。
+App ID []：App Secret（直接回车保留原来的）：这台电脑在飞书卡片上叫什么 [Rickie]：用飞书还是 Lark 国际版（feishu / lark）[feishu]：选择题和停下时的话是否一律要求中文（y / n）[n]：已保存到 C:\Users\voyag\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\config.json（只有你能读，不在任何仓库里）。
+接着回到 Claude Code，跟着 /feishu-away:setup 的下一步做（改长连接、发版、绑定、测试卡片）。
+退出码 0
+（Secret 扫描：本日志写完后 grep "secret-demo-123" 结果 0 处）
+== 6. away on 没绑定
+离开模式没打开：飞书还没配好或没绑定。先运行 /feishu-away:setup，再在飞书上给机器人发一条消息。
+退出码 1
+== 7. 假飞书桥起来、删掉它的脚本（模拟卸载）
+配置：有，应用 cli_demo，这台电脑叫「演示机」
+绑定的人：已绑定：ou_demo
+  （查不到名字：在飞书上确认是你本人给机器人发的第一条消息；不是的话运行 setup --rebind）
+飞书桥已自己退出

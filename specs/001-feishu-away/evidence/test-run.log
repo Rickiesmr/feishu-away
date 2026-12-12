@@ -1,0 +1,103 @@
+[12-12 14:51] 发送失败（第 1 次）1212-145103-afb6c7：飞书返回 99991663
+[12-12 14:51] 发送失败（第 2 次）1212-145103-afb6c7：飞书返回 99991663
+[12-12 14:51] 发送失败（第 3 次）1212-145103-afb6c7：飞书返回 99991663
+PASS T-R001-1 没配置时 away on 不打开、提示 setup
+PASS T-R001-1 没绑定时 away on 不打开、提示 setup
+PASS T-R001-1 没打开成功的 away on 事后补绑定也不生效（不发卡片、很快返回）
+PASS T-R001-1 away on 成功
+PASS T-R001-1 发一张“离开模式已开启”通知
+PASS T-R001-1 项目栏是 git 根的名字（alpha），不是子目录、不是完整路径
+PASS T-R001-1 飞书发“回来”后授权不走飞书（不发卡片、很快返回）
+PASS T-R001-1 away off 后不走飞书
+PASS T-R001-1 重开离开模式清空“已回到电脑” → A 重新走飞书
+PASS T-R001-1 没有 git 的目录用会话目录本身当项目名
+PASS T-R002-1 点允许 → PermissionRequest allow
+PASS T-R014-1 卡片正文遮掉令牌
+PASS T-R002-1 点拒绝 → deny 并带原因、叫它别绕过
+PASS T-R002-1 点回电脑处理 → 不输出，而且不是等超时
+PASS T-R006-1 卡片上点回电脑处理后，A 改回电脑（不发卡片、很快返回）
+PASS T-R006-1 B 照旧发飞书
+PASS T-R002-2 没配置：不输出、1 秒内返回
+PASS T-R002-2 没绑定：不输出、1 秒内返回
+PASS T-R002-2 离开模式关：不输出、1 秒内返回、不发卡片
+PASS T-R002-2 飞书桥拉不起：不输出、12 秒左右退回、不发卡片
+PASS T-R002-3 授权卡片发出
+PASS T-R002-3 等卡片时飞书桥挂了 → 心跳过期 + 宽限后退回（远早于等待上限）
+PASS T-R002-3 到了 hook 自己的等待上限 → 主动退回（不早于上限）
+PASS T-R002-3 这张卡片被改成已失效
+PASS T-R014-1 发卡片失败 → 退回电脑（不输出，远早于等待上限）
+PASS T-R014-1 配置文件坏了 → 退出码 0、不输出、很快返回
+PASS T-R003-1 选择题提交后 allow 并填好答案
+PASS T-R003-1 单选答案
+PASS T-R003-1 多选答案两项都在、没选的不在
+PASS T-R003-1 补充框的话带上
+PASS T-R003-1 第一题默认选中推荐项
+PASS T-R003-1 第二题是多选组件
+PASS T-R004-1 回复后 block 并把话带给 Claude
+PASS T-R004-1 点按你推荐的做 → block 并叫它按推荐做
+PASS T-R004-1 点结束对话 → 放行，而且不是等超时
+PASS T-R004-1 在等后台子代理 → 不发卡片、很快放行
+PASS T-R004-2 没有在等的卡片 → 回帮助文字（离开 / 回来 / 状态）
+PASS T-R004-2 恰好一张在等 → 打字等同发送
+PASS T-R007-1 聊天打字的回复，“已读”表情加在那条消息上
+PASS T-R004-2 两张在等 → 提示“有几处在等你回复”，不是帮助文字
+PASS T-R004-2 两个 hook 都没收到那句话
+PASS T-R005-1 额度用完 → 几秒内返回（不等）
+PASS T-R005-1 恰好发一张通知
+PASS T-R005-1 通知写明额度和几点重置
+PASS T-R005-1 通知只看不点（没有按钮）
+PASS T-R005-1 API 出错也发一张通知
+PASS T-R006-1 代投消息不算回到电脑
+PASS T-R006-1 /feishu-away:away 命令本身不算回到电脑
+PASS T-R006-1 在 A 的子目录会话里打字 → A（git 根）改回电脑
+PASS T-R006-1 B 照旧发飞书
+PASS T-R007-1 卡片上回复 → “已读”加在这张卡片上
+PASS T-R007-1 被检查拦回去的那次不算完成（没有“完成”表情）
+PASS T-R007-1 这一轮正常结束 → 同一张卡片换成“完成”
+PASS T-R008-1 绑定后 status 显示绑定的人
+PASS T-R008-1 绑定后别人再发消息不改绑定
+PASS T-R008-1 可以重新绑定（--rebind 后回到“还没绑定”）
+PASS T-R008-1 setup 打印的命令带解释器绝对路径
+PASS T-R008-1 打印的命令在本机 shell 里能直接跑，写进新的应用 ID
+PASS T-R014-1 不是绑定的人点 → 不算数（hook 还在等）
+PASS T-R014-1 最后没有被陌生人放行
+PASS T-R009-1 devflow 项目里四类都让给 devflow（本插件不发、不输出）
+PASS T-R009-1 普通项目、devflow 开着能发 → 让路
+PASS T-R009-1 普通项目在 devflow 的“已回到电脑”里 → 本插件发
+PASS T-R009-1 devflow 开着但飞书桥心跳过期 → 本插件兜底发
+PASS T-R009-1 devflow 开着但没绑定 → 本插件兜底发
+PASS T-R013-1 本插件没有写 devflow 的任何文件
+PASS T-R009-1 两边 app_id 相同 → doctor 这一项失败
+PASS T-R009-1 两边 app_id 不同 → doctor 这一项通过
+PASS T-R010-1 开关开：英文选择题被退回
+PASS T-R010-1 开关开：英文结束语拦一次要求中文重写、不发卡片
+PASS T-R010-1 重写后再停：照发卡片，带回用户的回复（不死循环）
+PASS T-R010-1 飞书回复后接着做、再停时英文照样拦一次
+PASS T-R010-1 开关关：英文选择题照发飞书并拿到答案
+PASS T-R010-1 开关关：英文结束语照发卡片
+PASS T-R010-1 开关关、在电脑上：英文选择题不拦
+PASS T-R011-1 六类事件都配了 hook
+PASS T-R011-1 PreToolUse 只匹配 AskUserQuestion
+PASS T-R011-1 找得到跑 hook 的 shell（Windows 要 Git Bash）
+PASS T-R011-1 只有 python3：六类 hook 都起得来、退出码 0
+PASS T-R011-1 python3 是商店占位程序、真的是 python（Windows）：六类 hook 都起得来、退出码 0
+PASS T-R011-1 只有 python：六类 hook 都起得来、退出码 0
+PASS T-R011-1 插件目录没了（带空格的路径）→ 退出码 0、不输出
+PASS T-R012-1 8 个会话同时开始 → 只拉起一个飞书桥
+PASS T-R012-1 旧版飞书桥被换掉（旧进程退出）
+PASS T-R012-1 拉起了新版
+PASS T-R012-1 比自己新的飞书桥不被换掉（新旧会话同时开着不来回换）
+PASS T-R013-1 跑完一轮，项目目录一个文件都没多、没改
+PASS T-R013-1 没有在临时 HOME 下建 .devflow
+PASS T-R014-1 所有命令行输出、hook 输出、飞书收到的卡片和文字里都没有 App Secret
+PASS T-R016-1 刚装好 → 会话开始提示运行 /feishu-away:doctor
+PASS T-R016-1 没配置时 doctor 不通过，配置项给出 /feishu-away:setup
+PASS T-R016-1 每个没过的项都有修复办法
+PASS T-R016-1 配好且飞书桥在 → doctor 通过
+PASS T-R016-1 doctor 过了以后不再提示
+PASS T-R016-1 插件升级后再提示一次
+PASS T-R017-1 飞书桥起来后在跑
+PASS T-R017-1 脚本确实删掉了
+PASS T-R017-1 飞书桥的脚本被删（插件卸载）→ 它自己退出
+
+全部通过

@@ -1,0 +1,7 @@
+{
+  "name": "feishu-away",
+  "version": "0.1.0",
+  "description": "离开模式：人不在电脑前时，Claude Code 的授权、选择题、停下等回复发成飞书卡片，手机上点了它接着做。",
+  "author": { "name": "SANSTAR-SANGKEE-AI" },
+  "keywords": ["feishu", "lark", "away", "remote-approval"]
+}

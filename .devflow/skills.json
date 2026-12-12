@@ -1,0 +1,72 @@
+{
+ "told": {
+  "2cbf2f5b-1996-415d-88eb-1cb1a8e60f81": "5"
+ },
+ "at_step": "5",
+ "steps": {
+  "S4": {
+   "read": {
+    "pstack 用语对照": 1797046072.6019998,
+    "principle-encode-lessons-in-structure": 1797046073.2958322,
+    "principle-boundary-discipline": 1797046073.8995798,
+    "principle-type-system-discipline": 1797046074.4995012,
+    "feishu-away": 1797046085.2990925
+   },
+   "used": {
+    "principle-encode-lessons-in-structure": "把 devflow 踩过的坑写成场景测试、validate 进 test_cmd",
+    "principle-boundary-discipline": "hook 输入和配置文件在入口解析一次，决定逻辑写成纯函数",
+    "principle-type-system-discipline": "请求种类和按钮 act 用 Literal/dataclass 写死，格式以 design 3d 为准"
+   }
+  },
+  "1": {},
+  "S5": {
+   "read": {
+    "principle-foundational-thinking": 1797046117.9477835,
+    "create-verification-skill": 1797046118.4839323
+   },
+   "used": {
+    "principle-foundational-thinking": "先建骨架和约定（validate、test_cmd、目录），状态文件格式在写逻辑前定",
+    "create-verification-skill": "定下验证办法：hook 喂事件 JSON + 假飞书桥驱动，真实会话用 --plugin-dir；.claude/skills/verify-feishu-away 等 hook 写出来后第 5 步生成并跑一遍"
+   }
+  },
+  "2": {
+   "read": {
+    "principle-test-behavior-not-implementation": 1797046129.3333879
+   },
+   "used": {
+    "principle-test-behavior-not-implementation": "按两个假想改动审测试：断言飞书收到的卡片和 hook 输出，不读本机协议文件；空输出同时断言用时和卡片数"
+   }
+  },
+  "3": {
+   "read": {
+    "architect": 1797046831.5803509,
+    "principle-model-the-domain": 1797046832.2317865,
+    "principle-redesign-from-first-principles": 1797046832.9025187,
+    "principle-foundational-thinking": 1797046833.5990646,
+    "principle-boundary-discipline": 1797046834.1280935
+   },
+   "used": {
+    "architect": "画了三种启动方式和两种共存方案，按状态一个主人、调用方知道最少选定",
+    "principle-foundational-thinking": "先定 ~/.feishu-away 状态文件格式和主人，再写逻辑；并发参与者写进 3d",
+    "principle-model-the-domain": "请求种类、按钮动作用 Literal，route() 返回封闭的三种结论",
+    "principle-boundary-discipline": "hook 入口一次解析成 Event 和 Snapshot，route 是纯函数",
+    "principle-redesign-from-first-principles": "不是照搬 devflow：按“没有 devflow 的电脑”重画三层，去掉核验台和卡口分支"
+   }
+  },
+  "5": {
+   "read": {
+    "principle-sequence-verifiable-units": 1797048371.7837203,
+    "principle-type-system-discipline": 1797048372.4312592,
+    "principle-fix-root-causes": 1797048373.0823576,
+    "principle-prove-it-works": 1797048373.6272027,
+    "feishu-away": 1797057993.0451624
+   },
+   "used": {
+    "principle-sequence-verifiable-units": "按 K-01→K-07 一片一片做，每片跑一次测试（单跑 R-009、R-011 两节定位）再往下",
+    "principle-type-system-discipline": "hook 入口一次解析成 Event dataclass，请求种类和按钮动作用 Literal，config/away/bridge 读进来先校验成 dict",
+    "principle-fix-root-causes": "R-009 失败追到 find_root 按 HOME 认本机数据目录，改判定规则而不是在测试里绕；print-command 提示改判断依据",
+    "principle-prove-it-works": "单测全绿后在本机真跑 hooks.json 原命令、doctor、粘进 PowerShell、卸载自退，记进 evidence/real-machine.log"
+   }
+  }
+ }
+}

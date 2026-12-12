@@ -1,0 +1,20 @@
+{
+  "active": "specs/001-feishu-away",
+  "type": "新需求",
+  "scale": "中",
+  "profile": "skill",
+  "step": "5",
+  "gates": {
+    "需求": "2026-12-12 核验通过",
+    "单向门": "2026-12-12 核验通过"
+  },
+  "preauth": false,
+  "tests_locked": true,
+  "test_cmd": "python tests/test_feishu_away.py && claude plugin validate plugins/feishu-away && claude plugin validate .",
+  "deferred": [
+    "真飞书来回实测（用户建公司飞书应用、管理员审核后，按 spec 验收标准逐条点）",
+    "真 Claude Code 会话实测 + claude plugin eval（这台电脑 claude -p 未登录，要用户在终端登录）",
+    "生成 .claude/skills/verify-feishu-away 验证 skill（真会话能跑后再生成）",
+    "Mac 实测（找 Mac 同事跑 doctor 和测试）"
+  ]
+}

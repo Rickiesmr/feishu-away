@@ -1,0 +1,180 @@
+{
+  "stages": [
+    {
+      "id": "req",
+      "title": "需求、触发范围与形态",
+      "gate": "需求",
+      "files": [
+        "specs/001-feishu-away/spec.md",
+        "docs/system/glossary.md"
+      ],
+      "note": "把 devflow 的飞书离开模式抽成独立插件 feishu-away：17 条需求（R-001～R-017，含你后加的首次 doctor 自检和评审补的卸载），只留离开模式，去掉核验台和 devflow 卡口。已按你选的定：独立插件放公司 GitHub 组织、每人自建公司飞书应用、只中文、Win+Mac、中文开关默认关。无上下文评审挑出 29 条（严重 6），已全部改进文档，见 spec 末尾「评审记录」。两件要实验定的（Mac/Win 怎么启动 python、和 devflow 同时装时谁发）留到第 3 步。",
+      "checks": [
+        "背景里的倒推稿是同事真正的用法（15 分钟配通、出门前一句命令）",
+        "17 条需求的优先级对；R-016 首次 doctor 的检查项够用",
+        "R-009 和 devflow 共存：在 devflow 项目里全部让给 devflow，别的项目 devflow 能发就让、发不出本插件兜底，你同意",
+        "「不做什么」能接受（不做多语言、钉钉、不改 devflow 去复用它）",
+        "触发说法：该触发 / 不该触发两组符合你的预期，提到 devflow 的让给 devflow"
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "text": "公司 GitHub 组织名是什么？（仓库名默认 feishu-away）",
+          "recommended": "（请填写组织名）",
+          "why": "同事用 /plugin marketplace add <组织>/feishu-away 安装，组织名改了每台都要重装",
+          "answer": "https://github.com/SANSTAR-SANGKEE-AI",
+          "written": true
+        },
+        {
+          "id": "Q2",
+          "text": "插件市场叫什么名字？",
+          "options": [
+            "sanstar-claude",
+            "feishu-away"
+          ],
+          "recommended": "sanstar-claude",
+          "why": "以后公司别的插件也能放进同一个市场，同事只加一次",
+          "answer": "feishu-away",
+          "written": true
+        },
+        {
+          "id": "Q3",
+          "text": "公司飞书自建应用发版要管理员审核，谁去找管理员放行？",
+          "options": [
+            "上线前我（Rickie）去沟通一次",
+            "每个同事自己申请"
+          ],
+          "recommended": "上线前我（Rickie）去沟通一次",
+          "why": "一次说清要的机器人能力和三个权限，同事不用各自等审核",
+          "answer": "每个同事自己申请",
+          "written": true
+        }
+      ],
+      "available": true,
+      "passed_at": "2026-12-12 12:01",
+      "fingerprint": "794c73d4e477bbeb7633a0e52b567e446a7b4f23",
+      "passed_ts": 1797048082.5764062,
+      "gate_before": {
+        "需求": null
+      },
+      "writeback": {
+        "at": "2026-12-12 11:27",
+        "files": [
+          "specs/001-feishu-away/spec.md"
+        ],
+        "diff": "--- specs/001-feishu-away/spec.md\n+++ specs/001-feishu-away/spec.md\n@@ -82,3 +82,3 @@\n | R-007 | 表情回执 | 应该 | 给定用户在飞书上给 Claude 写了话（聊天打字时加在那条消息上；卡片上「发送」「按你推荐的做」时加在那张卡片上），那么先加“已读”，Claude 这一轮正常结束后换成“完成”；被检查拦回去接着做的不算结束 | 有（按会话记） | R-004 |\n-| R-008 | 配置向导 | 必须 | 给定一台新电脑，当运行 `/feishu-away:setup`，那么按步骤带用户建公司飞书自建应用、**可用范围只选自己**、开权限、在自己终端里运行打印出的命令输入 App Secret（不进对话）、启动飞书桥、改长连接、发版、绑定（显示绑定人的名字让用户确认）、发测试卡片并点通 | 无 | R-016 |\n+| R-008 | 配置向导 | 必须 | 给定一台新电脑，当运行 `/feishu-away:setup`，那么按步骤带用户建公司飞书自建应用、**可用范围只选自己**、开权限、在自己终端里运行打印出的命令输入 App Secret（不进对话）、启动飞书桥、改长连接、发版（公司飞书要管理员审核：向导给出一段可直接发给管理员的申请说明）、绑定（显示绑定人的名字让用户确认）、发测试卡片并点通 | 无 | R-016 |\n | R-009 | 和 devflow 共存 | 必须 | 给定本机同时装了 devflow，当同一件事发生，那么同一件事只发一张卡片、不出现“devflow 要拦回去但本插件已发了等回复卡片”的情况；两个插件必须用不同的飞书应用，doctor 发现 app_id 相同时报错 | 有 | — |\n@@ -89,3 +89,3 @@\n | R-014 | 安全与出错退回 | 必须 | App Secret 只在终端输入、只存 `config.json`，任何时候写完它（含绑定后）在 Mac 上都是 600 权限、不进仓库不进对话；只有绑定的人能点；卡片正文发出前遮掉令牌和口令；飞书这一路出任何错（hook 异常、飞书桥中途挂掉、发送失败、没装 lark-oapi、Secret 错）都退回电脑上问，不卡住会话 | 无 | — |\n-| R-015 | 安装与更新 | 必须 | 给定公司 GitHub 组织下的仓库，当同事运行 `/plugin marketplace add <组织>/feishu-away` 和 `/plugin install feishu-away@<市场名>`，那么能装上；README 写明在 `/plugin` → Marketplaces 里打开自动更新；发新版后重启 Claude Code，`/plugin` 显示新版本号、飞书桥心跳版本也换成新版 | 无 | — |\n+| R-015 | 安装与更新 | 必须 | 给定公司 GitHub 组织 SANSTAR-SANGKEE-AI 下的仓库 feishu-away，当同事运行 `/plugin marketplace add SANSTAR-SANGKEE-AI/feishu-away` 和 `/plugin install feishu-away@feishu-away`，那么能装上；README 写明在 `/plugin` → Marketplaces 里打开自动更新；发新版后重启 Claude Code，`/plugin` 显示新版本号、飞书桥心跳版本也换成新版 | 无 | — |\n | R-016 | 首次自检 doctor | 必须 | 给定刚装好插件，当会话开始且 `~/.feishu-away/doctor.json` 里没有“这个插件版本已通过”的记录，那么提示一次“先运行 /feishu-away:doctor”；doctor 全过后写入记录、不再提示；插件升级后重新提示一次；doctor 逐项检查并对没过的给修复命令 | 无 | — |\n@@ -130,3 +130,8 @@\n \n-**待确认问题：** 公司 GitHub 组织名、市场名、谁找飞书管理员放行，三题在核验台「需求」阶段回答。\n+**已定（2026-12-12 需求卡口）：**\n+- 仓库：`SANSTAR-SANGKEE-AI/feishu-away`（公司 GitHub 组织 https://github.com/SANSTAR-SANGKEE-AI）。\n+- 市场名：`feishu-away`；安装命令 `/plugin marketplace add SANSTAR-SANGKEE-AI/feishu-away`、`/plugin install feishu-away@feishu-away`。\n+- 飞书管理员审核：每个同事自己申请。所以 setup 向导和 README 要写清申请时说什么、要勾哪些能力和权限（机器人能力、三个权限、可用范围只选自己），同事照着发给管理员。\n+\n+**待确认问题：** 无。\n "
+      }
+    },
+    {
+      "id": "design",
+      "title": "文件拆分、hook 与单向门",
+      "gate": "单向门",
+      "files": [
+        "specs/001-feishu-away/design.md"
+      ],
+      "note": "设计定了三层（hook 入口 / 本机文件协议 / 常驻飞书桥），状态只放 ~/.feishu-away/。做了 7 个实验：Windows 上 python3 是商店占位程序；改用 sh 写法先选解释器再 exec，脚本不在也退出 0（原写法会返回 2 被当成拦截）；多个插件的 hook 并行跑，所以和 devflow 只能一方整体让路。无上下文设计评审挑出 21 条（严重 5），已全部改进，见 design.md 末尾「评审记录」。请看「单向门清单」U1～U10，逐条同意或写改成什么。",
+      "checks": [
+        "U4 hook 启动方式：Windows 同事必须装 Git Bash（devflow 现在的写法不用），你能接受",
+        "U6 和 devflow 共存：devflow 项目里整体让给 devflow，那些项目要飞书确认只能用 /devflow:away",
+        "U9 飞书权限清单：机器人 + 3 个权限 + 1 个事件 + 1 个回调，同事找管理员审核时照这个申请",
+        "U8 等待上限 23 小时 50 分，超过就退回电脑上问",
+        "安全设计表：绑定被抢、改绑、Secret、长命令被截断都有防护"
+      ],
+      "available": true,
+      "locked_reason": "",
+      "passed_at": "2026-12-12 12:01",
+      "fingerprint": "2fe3e376e9c5c38681a2dd069822d317aaced2dc",
+      "questions": [
+        {
+          "id": "Q1",
+          "text": "U4：Windows 同事要先装 Git Bash（Git for Windows），可以吗？",
+          "options": [
+            "可以，doctor 检查并给安装办法",
+            "不行，要做自带启动器（多花约半天，要编译 exe）"
+          ],
+          "recommended": "可以，doctor 检查并给安装办法",
+          "why": "装 Claude Code 的 Windows 电脑大多已有 Git Bash；没有时 doctor 一句话说清",
+          "answer": "可以，doctor 检查并给安装办法",
+          "written": true
+        },
+        {
+          "id": "Q2",
+          "text": "U6：在 devflow 项目里本插件整体让路，可以吗？",
+          "options": [
+            "可以，devflow 项目用 /devflow:away",
+            "不行，devflow 离开模式没开时由本插件接管授权和通知"
+          ],
+          "recommended": "可以，devflow 项目用 /devflow:away",
+          "why": "两个插件的 Stop hook 并行跑、合并规则没文档，部分接管会出现一张卡片两边抢",
+          "answer": "可以，devflow 项目用 /devflow:away",
+          "written": true
+        },
+        {
+          "id": "Q3",
+          "text": "已锁定的测试 T-R011-1 要补驱动层（在只有 python3 / 只有 python 的环境里真跑 hooks.json 的命令），同意改这条锁定测试吗？",
+          "options": [
+            "同意",
+            "不改，留到上线前人工在 Mac 上验"
+          ],
+          "recommended": "同意",
+          "why": "启动方式是这次最容易在同事电脑上出问题的地方，能自动测就自动测",
+          "answer": "同意",
+          "written": true
+        }
+      ],
+      "passed_ts": 1797048090.7113278,
+      "gate_before": {
+        "单向门": null
+      },
+      "writeback": {
+        "at": "2026-12-12 12:01",
+        "files": [
+          "specs/001-feishu-away/design.md"
+        ],
+        "diff": "--- specs/001-feishu-away/design.md\n+++ specs/001-feishu-away/design.md\n@@ -274,2 +274,6 @@\n \n+2026-12-12 用户在核验台确认：U1～U10 全部同意；Q1 Windows 同事要装 Git Bash（doctor 检查并给安装办法）；Q2 devflow 项目里整体让路（用 /devflow:away）；Q3 同意补锁定测试 T-R011-1 的驱动层。\n+\n+**第 4 步状态机验证：跳过。** 并发写已在设计里消掉：away.json 只整体写开 / 关；回到电脑每项目一个文件 + epoch；拉起飞书桥用 O_EXCL 锁和改名接管；答案 O_EXCL 只认第一次。没有剩下的多方读改写同一文件，T-R012-1 用 8 个子进程验单实例。\n+\n | # | 决定 | 选了 | 放弃了 | 代价 | 以后还成立吗 |"
+      }
+    },
+    {
+      "id": "code",
+      "title": "实现与实测",
+      "gate": "",
+      "files": [
+        "plugins/feishu-away/",
+        "tests/",
+        "evals/",
+        "specs/001-feishu-away/evidence.md",
+        "specs/001-feishu-away/evidence/",
+        "specs/001-feishu-away/release.md"
+      ],
+      "requires": [
+        "specs/001-feishu-away/evidence.md",
+        "specs/001-feishu-away/evidence/"
+      ],
+      "note": "",
+      "checks": [],
+      "available": false,
+      "locked_reason": "第 7 步审查做完后开放",
+      "passed_at": "",
+      "fingerprint": ""
+    },
+    {
+      "id": "release",
+      "title": "上线",
+      "gate": "上线",
+      "files": [
+        "specs/001-feishu-away/release.md",
+        "plugins/feishu-away/.claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json"
+      ],
+      "note": "",
+      "checks": [
+        "版本号写对",
+        "同事怎么安装、怎么更新写清了"
+      ],
+      "available": false,
+      "locked_reason": "第 8 步写完上线计划后开放",
+      "passed_at": "",
+      "fingerprint": ""
+    }
+  ]
+}

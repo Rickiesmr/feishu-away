@@ -1,0 +1,72 @@
+{
+  "description": "feishu-away 离开模式：授权、选择题、停下等回复发到飞书（design.md U4：sh 写法，Windows 需要 Git Bash）",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" session-start",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" permission",
+            "timeout": 86400
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" question",
+            "timeout": 86400
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" stop",
+            "timeout": 86400
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" stop-failure",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "S=\"${CLAUDE_PLUGIN_ROOT}/hooks/feishu_away_hooks.py\"; [ -f \"$S\" ] || exit 0; py=python3; \"$py\" -c \"\" 2>/dev/null || py=python; exec \"$py\" \"$S\" prompt",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

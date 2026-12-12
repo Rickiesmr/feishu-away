@@ -1,0 +1,12 @@
+{
+  "name": "feishu-away",
+  "owner": { "name": "SANSTAR-SANGKEE-AI" },
+  "metadata": { "description": "公司内部 Claude Code 插件：离开电脑时把授权、选择题、等回复发到飞书上点" },
+  "plugins": [
+    {
+      "name": "feishu-away",
+      "source": "./plugins/feishu-away",
+      "description": "离开模式：人不在电脑前时，Claude Code 要确认的事发成飞书卡片，手机上点了它接着做。"
+    }
+  ]
+}

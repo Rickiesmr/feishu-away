@@ -1,0 +1,8 @@
+**/site/vendor/
+.devflow/review-wait.json
+.devflow/review-writeback.json
+.devflow/progress.json
+.devflow/activity.json
+.devflow/auto.json
+evals/results/
+__pycache__/
