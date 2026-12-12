@@ -6,6 +6,8 @@ Claude Code 插件。你不在电脑前时，Claude Code 的授权、选择题�
 
 前提：Python 3.8 以上；Windows 要装 [Git for Windows](https://git-scm.com/download/win)（Claude Code 用里面的 Git Bash 跑插件的 hook）；Claude Code 2.1.78 以上。
 
+仓库是公司 GitHub 组织里的私有仓库：先请管理员把你加进 SANSTAR-SANGKEE-AI 组织，并确认这台电脑的 `git` 能访问它（终端里运行 `git ls-remote https://github.com/SANSTAR-SANGKEE-AI/feishu-away` 不报错就行；报错就先装 [GitHub CLI](https://cli.github.com/) 运行 `gh auth login`）。
+
 在 Claude Code 里：
 
 ```
