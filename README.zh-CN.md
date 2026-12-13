@@ -20,7 +20,9 @@
 </div>
 
 > [!NOTE]
-> **公司内部工具，私有仓库。** 插件用中文和使用者交流，所以命令、skill、配置向导都是中文；只有这两份 README 是中英双语。安装前要先被加进 SANSTAR-SANGKEE-AI 组织，并且这台电脑的 `git` 能访问这个仓库。
+> **给中文团队用。** 插件用中文和使用者交流，所以命令、skill、配置向导都是中文；只有这两份 README 是中英双语。
+>
+> 公开仓库是 [Rickiesmr/feishu-away](https://github.com/Rickiesmr/feishu-away)，谁都能装，不用登录 GitHub。公司组织里另有一份私有副本 `SANSTAR-SANGKEE-AI/feishu-away`，内容相同。
 
 ## 📌 概览
 
@@ -74,18 +76,12 @@ Claude Code 跑长任务时，人一走开就会卡住：
 **前提**：
 - Claude Code 2.1.78 以上；
 - Python 3.8 以上；飞书的包 `lark-oapi`（doctor 会告诉你用哪个解释器装）；
-- Windows 上要装 [Git for Windows](https://git-scm.com/download/win)；
-- 这台电脑的 `git` 能访问私有仓库：
-
-```bash
-gh auth login
-gh auth setup-git
-```
+- Windows 上要装 [Git for Windows](https://git-scm.com/download/win)。
 
 **安装**，在 Claude Code 里：
 
 ```
-/plugin marketplace add SANSTAR-SANGKEE-AI/feishu-away
+/plugin marketplace add Rickiesmr/feishu-away
 /plugin install feishu-away@feishu-away
 ```
 
@@ -97,7 +93,7 @@ gh auth setup-git
 ```
 
 > [!IMPORTANT]
-> 公司飞书的应用发版要管理员审核，向导会给你一段写好的申请说明。应用的**可用范围只选你自己**。App Secret 只在你自己的终端里输入，不要贴进对话。
+> 公司飞书的自建应用发版一般要管理员审核，向导会给你一段写好的申请说明。应用的**可用范围只选你自己**。App Secret 只在你自己的终端里输入，不要贴进对话。
 
 **用法**：
 
@@ -163,4 +159,4 @@ tests/test_feishu_away.py 锁定的验收测试
 
 ## 📄 许可
 
-公司内部使用，未授予开源许可。
+暂未采用开源许可，保留所有权利：可以阅读和安装使用；要转发或复用代码请先联系作者。

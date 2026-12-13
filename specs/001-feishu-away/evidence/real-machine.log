@@ -4,7 +4,7 @@
 退出码 0
 == interp.json（hook 实际用的解释器：本机 PATH 上 python3 是商店占位程序，应落到 python）
 {
- "python": "C:\\Users\\voyag\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+ "python": "C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
  "version": "3.12.10",
  "lark": true,
  "at": 1797058209.8920655
@@ -12,9 +12,9 @@
 == 2. 同一命令，插件目录不在（模拟升级后旧缓存被清）
 退出码 0
 == 3. doctor（没配置）
-✅ hook 用的解释器：C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe 3.12.10
+✅ hook 用的解释器：C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe 3.12.10
 ✅ Git Bash：D:\Sofeware\Git\bin\bash.exe
-✅ 飞书的包 lark-oapi：hook 的解释器有，飞书桥的解释器 C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe
+✅ 飞书的包 lark-oapi：hook 的解释器有，飞书桥的解释器 C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe
 ✅ Claude Code：2.1.337
 ✅ 额度重置后自动接着做：开着
 ❌ 配置：没有
@@ -22,7 +22,7 @@
 ❌ 绑定的人：还没绑定
    修复：在飞书上给这台电脑的机器人发一条消息
 ❌ 飞书桥：没连上
-   修复：运行 python F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py start；还不行看 C:\Users\voyag\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\bridge.log（常见：Secret 填错、事件没改成长连接、应用没发版）
+   修复：运行 python F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py start；还不行看 C:\Users\<user>\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\bridge.log（常见：Secret 填错、事件没改成长连接、应用没发版）
 ⚠️ 表情回复：还没试过
    修复：运行 test 发一张测试卡片试一次
 ✅ 和 devflow 用的飞书应用：不冲突
@@ -30,10 +30,10 @@
 退出码 1
 == 4. setup --print-command
 在你自己的终端（PowerShell 或 终端.app）里运行下面这一行，按提示填 App ID 和 App Secret（Secret 输入时不显示）：
-C:\Users\voyag\AppData\Local\Programs\Python\Python312\python.exe F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py setup
+C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe F:\01_Project\Pr_AutoFeishu\plugins\feishu-away\tools\feishu_away.py setup
 == 5. 打印的那一行直接粘进 PowerShell（不加 &），喂假的 App ID 和 Secret
 在飞书开放平台建好企业自建应用后，在「凭证与基础信息」里能看到 App ID 和 App Secret。
-App ID []：App Secret（直接回车保留原来的）：这台电脑在飞书卡片上叫什么 [Rickie]：用飞书还是 Lark 国际版（feishu / lark）[feishu]：选择题和停下时的话是否一律要求中文（y / n）[n]：已保存到 C:\Users\voyag\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\config.json（只有你能读，不在任何仓库里）。
+App ID []：App Secret（直接回车保留原来的）：这台电脑在飞书卡片上叫什么 [Rickie]：用飞书还是 Lark 国际版（feishu / lark）[feishu]：选择题和停下时的话是否一律要求中文（y / n）[n]：已保存到 C:\Users\<user>\AppData\Local\Temp\claude\s\011911493107\scratchpad\fa-real\config.json（只有你能读，不在任何仓库里）。
 接着回到 Claude Code，跟着 /feishu-away:setup 的下一步做（改长连接、发版、绑定、测试卡片）。
 退出码 0
 （Secret 扫描：本日志写完后 grep "secret-demo-123" 结果 0 处）

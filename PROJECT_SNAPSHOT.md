@@ -32,7 +32,7 @@
 - 推迟（state.json deferred）：真飞书来回、真 Claude Code 会话 + `claude plugin eval`（这台电脑 `claude -p` 未登录 401）、verify skill、Mac 实测。
 
 ## 6. 关键决策与约定
-- 仓库 https://github.com/SANSTAR-SANGKEE-AI/feishu-away（私有：组织免费版没有 internal；同事要先进组织、git 能访问），分支 main，市场名 `feishu-away`；飞书管理员审核由每个同事自己申请（向导给申请说明）。
+- 仓库：公开 https://github.com/Rickiesmr/feishu-away（README 里的安装来源，remote `personal`）；公司私有副本 https://github.com/SANSTAR-SANGKEE-AI/feishu-away（remote `origin`）。两边内容相同，每次两个都推。分支 main，市场名 `feishu-away`；飞书管理员审核由每个同事自己申请（向导给申请说明）。
 - 用户定：独立插件放公司 GitHub 组织；每人自建公司飞书应用；只留离开模式；只中文；Win+Mac；“一律中文”改成 `chinese_only` 开关默认关；装好后首次要跑 `/feishu-away:doctor`。
 - 和 devflow 共存（R-009）：devflow 项目里全部让给 devflow；别的项目 devflow 能发就让，发不出本插件兜底；两边必须用不同飞书应用。
 - “项目”= git 根，没有就是会话目录。
@@ -46,6 +46,7 @@
 - 绑定人名字要通讯录权限（U9 没加），多数情况只显示 open_id。
 
 ## 8. 变更日志（最近 10 条，新的在上）
+- 2026-12-13：建公开仓库 Rickiesmr/feishu-away，README 安装来源改成它；证据日志里本机用户名换成 <user>；许可暂写“保留所有权利”。
 - 2026-12-12：建私有仓库 SANSTAR-SANGKEE-AI/feishu-away 并推送第 5 步代码；本仓库 git 身份设为 Rickiesmr（GitHub noreply 邮箱）；.gitattributes 统一 LF。
 - 2026-12-12：第 5 步实现：tools/feishu_away_remote.py（文件协议）、devflow_compat.py（让路）、feishu_away.py（飞书桥+命令行+doctor）、hooks/feishu_away_hooks.py、hooks.json（sh 写法）、三个命令、skill、README；修 find_root 误认本机 ~/.devflow 为项目。
 - 2026-12-12：S4/S5 骨架、第 2 步测试（锁定）、第 3 步设计与评审；发现 8765 端口被别的项目旧核验台占着，改用 8770。

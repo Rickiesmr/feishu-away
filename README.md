@@ -20,7 +20,9 @@ It is the away mode from [devflow](https://github.com/Rickiesmr/rickie-devflow),
 </div>
 
 > [!NOTE]
-> **Internal tool, private repo.** The plugin talks to its users in Chinese, so the commands, the skill and the setup wizard are written in Chinese. The two READMEs are the only bilingual pages. Before installing, you need to be a member of the SANSTAR-SANGKEE-AI organization, and git on your machine has to reach this repo.
+> **Built for a Chinese-speaking team.** The plugin talks to its users in Chinese, so the commands, the skill and the setup wizard are written in Chinese. The two READMEs are the only bilingual pages.
+>
+> The public repo is [Rickiesmr/feishu-away](https://github.com/Rickiesmr/feishu-away); anyone can install from it without logging in. The company keeps a private copy at `SANSTAR-SANGKEE-AI/feishu-away` with the same content.
 
 ## 📌 Overview
 
@@ -81,18 +83,12 @@ The rules:
 **Prerequisites**:
 - Claude Code 2.1.78 or later;
 - Python 3.8+ and the Feishu package `lark-oapi` (doctor tells you which interpreter to install it into);
-- on Windows, [Git for Windows](https://git-scm.com/download/win);
-- git on this machine can reach the private repo:
-
-```bash
-gh auth login
-gh auth setup-git
-```
+- on Windows, [Git for Windows](https://git-scm.com/download/win).
 
 **Install**, inside Claude Code:
 
 ```
-/plugin marketplace add SANSTAR-SANGKEE-AI/feishu-away
+/plugin marketplace add Rickiesmr/feishu-away
 /plugin install feishu-away@feishu-away
 ```
 
@@ -104,7 +100,7 @@ Start a new session, check the machine, then set up Feishu:
 ```
 
 > [!IMPORTANT]
-> Publishing an app in the company Feishu needs an admin's approval; the wizard gives you the request text. Set the app's **availability to yourself only**. Type the App Secret only into your own terminal, never into the chat.
+> Publishing a custom app in a company Feishu usually needs an admin's approval; the wizard gives you the request text. Set the app's **availability to yourself only**. Type the App Secret only into your own terminal, never into the chat.
 
 **Use it**:
 
@@ -170,4 +166,4 @@ Version **0.1.0**: code complete and all acceptance tests pass. Hook startup, do
 
 ## 📄 License
 
-Internal use within the company. No open-source license is granted.
+No open-source license yet: all rights reserved. You may read and install it; ask before redistributing or reusing the code.
